@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Nest — Pricing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --purple: #7C6FFF;
+      --red: #FF5C6E;
+      --teal: #00E5A0;
+      --gold: #FFCA28;
+      --bg: #060810;
+      --surface: rgba(255, 255, 255, 0.035);
+      --border: rgba(255, 255, 255, 0.07);
+      --border-bright: rgba(255, 255, 255, 0.13);
+      --text: #F0F0FF;
+      --muted: rgba(200, 200, 230, 0.55);
+      --muted2: rgba(200, 200, 230, 0.35);
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden
+    }
+
+    .orbs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0;
+      animation: orbFade 1.4s ease forwards
+    }
+
+    .orb-1 {
+      width: 700px;
+      height: 700px;
+      top: -200px;
+      left: -180px;
+      background: radial-gradient(circle, rgba(124, 111, 255, .18) 0%, transparent 70%);
+      animation-delay: .1s
+    }
+
+    .orb-2 {
+      width: 600px;
+      height: 600px;
+      top: 40%;
+      right: -200px;
+      background: radial-gradient(circle, rgba(255, 92, 110, .14) 0%, transparent 70%);
+      animation-delay: .3s
+    }
+
+    .orb-3 {
+      width: 500px;
+      height: 500px;
+      bottom: -100px;
+      left: 30%;
+      background: radial-gradient(circle, rgba(0, 229, 160, .12) 0%, transparent 70%);
+      animation-delay: .5s
+    }
+
+    .orb-4 {
+      width: 420px;
+      height: 420px;
+      bottom: 18%;
+      right: 22%;
+      background: radial-gradient(circle, rgba(255, 202, 40, .08) 0%, transparent 70%);
+      animation-delay: .7s
+    }
+
+    @keyframes orbFade {
+      to {
+        opacity: 1
+      }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: linear-gradient(rgba(255, 255, 255, .018) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .018) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px 80px
+    }
+
+    .hero {
+      text-align: center;
+      padding: 96px 0 72px;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: rise .9s cubic-bezier(.22, 1, .36, 1) .2s forwards
+    }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--border-bright);
+      background: rgba(124, 111, 255, .1);
+      color: #A89BFF;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 36px
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #7C6FFF;
+      box-shadow: 0 0 8px #7C6FFF;
+      animation: pulse 2s ease-in-out infinite
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: .4
+      }
+    }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(58px, 9vw, 108px);
+      font-weight: 800;
+      line-height: .92;
+      letter-spacing: -.03em;
+      background: linear-gradient(160deg, #fff 20%, #A89BFF 60%, #7C6FFF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 22px
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 40px;
+      letter-spacing: .01em
+    }
+
+    .hero-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 22px;
+      border-radius: 100px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border: 1px solid;
+      transition: transform .2s, box-shadow .2s
+    }
+
+    .pill:hover {
+      transform: translateY(-2px)
+    }
+
+    .pill-purple {
+      border-color: rgba(124, 111, 255, .4);
+      color: #A89BFF;
+      background: rgba(124, 111, 255, .1)
+    }
+
+    .pill-red {
+      border-color: rgba(255, 92, 110, .35);
+      color: #FF8F9B;
+      background: rgba(255, 92, 110, .08)
+    }
+
+    .pill-teal {
+      border-color: rgba(0, 229, 160, .35);
+      color: #00E5A0;
+      background: rgba(0, 229, 160, .07)
+    }
+
+    .pill-gold {
+      border-color: rgba(255, 202, 40, .35);
+      color: #FFD740;
+      background: rgba(255, 202, 40, .07)
+    }
+
+    .pill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%
+    }
+
+    .pill-purple .pill-dot {
+      background: #7C6FFF;
+      box-shadow: 0 0 6px #7C6FFF
+    }
+
+    .pill-red .pill-dot {
+      background: #FF5C6E;
+      box-shadow: 0 0 6px #FF5C6E
+    }
+
+    .pill-teal .pill-dot {
+      background: #00E5A0;
+      box-shadow: 0 0 6px #00E5A0
+    }
+
+    .pill-gold .pill-dot {
+      background: #FFCA28;
+      box-shadow: 0 0 6px #FFCA28
+    }
+
+    .section-label {
+      text-align: center;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: rise .9s cubic-bezier(.22, 1, .36, 1) .55s forwards
+    }
+
+    .section-label h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 8px
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-bright), transparent);
+      margin: 0 auto
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: rise .9s cubic-bezier(.22, 1, .36, 1) .7s forwards
+    }
+
+    @media(max-width:860px) {
+      .cards {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .card {
+      position: relative;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      overflow: hidden;
+      transition: border-color .3s, transform .3s, box-shadow .3s;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card:hover {
+      transform: translateY(-6px)
+    }
+
+    .card-purple:hover {
+      border-color: rgba(124, 111, 255, .35);
+      box-shadow: 0 24px 60px rgba(124, 111, 255, .12), 0 0 0 1px rgba(124, 111, 255, .1)
+    }
+
+    .card-red:hover {
+      border-color: rgba(255, 92, 110, .3);
+      box-shadow: 0 24px 60px rgba(255, 92, 110, .1), 0 0 0 1px rgba(255, 92, 110, .08)
+    }
+
+    .card-teal:hover {
+      border-color: rgba(0, 229, 160, .3);
+      box-shadow: 0 24px 60px rgba(0, 229, 160, .1), 0 0 0 1px rgba(0, 229, 160, .08)
+    }
+
+    .card-gold:hover {
+      border-color: rgba(255, 202, 40, .32);
+      box-shadow: 0 24px 60px rgba(255, 202, 40, .1), 0 0 0 1px rgba(255, 202, 40, .08)
+    }
+
+    .card-stripe {
+      height: 2px;
+      width: 100%;
+      border-radius: 2px 2px 0 0
+    }
+
+    .card-purple .card-stripe {
+      background: linear-gradient(90deg, transparent, #7C6FFF, #A89BFF, transparent)
+    }
+
+    .card-red .card-stripe {
+      background: linear-gradient(90deg, transparent, #FF5C6E, #FF8F9B, transparent)
+    }
+
+    .card-teal .card-stripe {
+      background: linear-gradient(90deg, transparent, #00E5A0, #6EFFD0, transparent)
+    }
+
+    .card-gold .card-stripe {
+      background: linear-gradient(90deg, transparent, #FFCA28, #FFE082, transparent)
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: .5
+    }
+
+    .card-purple::after {
+      background: radial-gradient(circle, rgba(124, 111, 255, .2) 0%, transparent 70%)
+    }
+
+    .card-red::after {
+      background: radial-gradient(circle, rgba(255, 92, 110, .18) 0%, transparent 70%)
+    }
+
+    .card-teal::after {
+      background: radial-gradient(circle, rgba(0, 229, 160, .16) 0%, transparent 70%)
+    }
+
+    .card-gold::after {
+      background: radial-gradient(circle, rgba(255, 202, 40, .16) 0%, transparent 70%)
+    }
+
+    .card-body {
+      padding: 28px 26px;
+      flex: 1;
+      display: flex;
+      flex-direction: column
+    }
+
+    .card-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      opacity: .3;
+      margin-bottom: 14px
+    }
+
+    .card-purple .card-num {
+      color: #7C6FFF
+    }
+
+    .card-red .card-num {
+      color: #FF5C6E
+    }
+
+    .card-teal .card-num {
+      color: #00E5A0
+    }
+
+    .card-gold .card-num {
+      color: #FFCA28
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      margin-bottom: 6px
+    }
+
+    .card-purple .card-title {
+      color: #D4CFFF
+    }
+
+    .card-red .card-title {
+      color: #FFB3BC
+    }
+
+    .card-teal .card-title {
+      color: #80FFD0
+    }
+
+    .card-gold .card-title {
+      color: #FFE082
+    }
+
+    .card-sub {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: 18px;
+      line-height: 1.5
+    }
+
+    .card-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+      letter-spacing: .02em
+    }
+
+    .card-purple .card-badge {
+      background: rgba(124, 111, 255, .15);
+      color: #B3AAFF;
+      border: 1px solid rgba(124, 111, 255, .2)
+    }
+
+    .card-red .card-badge {
+      background: rgba(255, 92, 110, .12);
+      color: #FFB3BC;
+      border: 1px solid rgba(255, 92, 110, .2)
+    }
+
+    .card-teal .card-badge {
+      background: rgba(0, 229, 160, .1);
+      color: #5CFFCC;
+      border: 1px solid rgba(0, 229, 160, .2)
+    }
+
+    .card-gold .card-badge {
+      background: rgba(255, 202, 40, .1);
+      color: #FFE082;
+      border: 1px solid rgba(255, 202, 40, .2)
+    }
+
+    .features {
+      list-style: none;
+      margin-bottom: 24px;
+      flex: 1
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .04)
+    }
+
+    .features li:last-child {
+      border-bottom: none
+    }
+
+    .feat-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      margin-top: 6px;
+      flex-shrink: 0
+    }
+
+    .card-purple .feat-dot {
+      background: #7C6FFF;
+      box-shadow: 0 0 6px rgba(124, 111, 255, .6)
+    }
+
+    .card-red .feat-dot {
+      background: #FF5C6E;
+      box-shadow: 0 0 6px rgba(255, 92, 110, .6)
+    }
+
+    .card-teal .feat-dot {
+      background: #00E5A0;
+      box-shadow: 0 0 6px rgba(0, 229, 160, .6)
+    }
+
+    .card-gold .feat-dot {
+      background: #FFCA28;
+      box-shadow: 0 0 6px rgba(255, 202, 40, .6)
+    }
+
+    .pricing-block {
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: auto
+    }
+
+    .pricing-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 14px
+    }
+
+    .pricing-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px
+    }
+
+    .pricing-col {
+      min-width: 0
+    }
+
+    .pricing-col-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 8px
+    }
+
+    .card-purple .pricing-col-label {
+      color: #7C6FFF
+    }
+
+    .card-red .pricing-col-label {
+      color: #FF5C6E
+    }
+
+    .card-teal .pricing-col-label {
+      color: #00E5A0
+    }
+
+    .card-gold .pricing-col-label {
+      color: #FFCA28
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
+      gap: 8px
+    }
+
+    .price-key {
+      font-size: 11px;
+      color: var(--muted2)
+    }
+
+    .price-val {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text);
+      text-align: right
+    }
+
+    .price-monthly {
+      font-size: 12px;
+      font-weight: 600;
+      text-align: right
+    }
+
+    .card-purple .price-monthly {
+      color: #A89BFF
+    }
+
+    .card-red .price-monthly {
+      color: #FF8F9B
+    }
+
+    .card-teal .price-monthly {
+      color: #00E5A0
+    }
+
+    .card-gold .price-monthly {
+      color: #FFD740
+    }
+
+    .scope-note {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, .05);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--muted2)
+    }
+
+    .scope-note strong {
+      color: rgba(240, 240, 255, .72);
+      font-weight: 500
+    }
+
+    .payment-icons {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border)
+    }
+
+    .pay-tag {
+      font-size: 10px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 100px;
+      border: 1px solid var(--border);
+      color: var(--muted2);
+      background: var(--surface);
+      letter-spacing: .03em
+    }
+
+    .add-section {
+      margin: 20px 0;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      padding: 28px 30px;
+      opacity: 0;
+      animation: rise .9s cubic-bezier(.22, 1, .36, 1) .9s forwards;
+      position: relative;
+      overflow: hidden
+    }
+
+    .add-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 202, 40, .5), transparent)
+    }
+
+    .add-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px
+    }
+
+    .add-header-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 10px var(--gold)
+    }
+
+    .add-header h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(255, 202, 40, .85)
+    }
+
+    .add-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px
+    }
+
+    .add-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 400;
+      padding: 9px 18px;
+      border-radius: 100px;
+      border: 1px solid;
+      transition: transform .2s, box-shadow .2s;
+      cursor: default
+    }
+
+    .add-tag:hover {
+      transform: translateY(-2px)
+    }
+
+    .tag-wa {
+      background: rgba(37, 211, 102, .08);
+      border-color: rgba(37, 211, 102, .25);
+      color: #4FD97A
+    }
+
+    .tag-cp {
+      background: rgba(255, 92, 110, .08);
+      border-color: rgba(255, 92, 110, .25);
+      color: #FF8F9B
+    }
+
+    .tag-an {
+      background: rgba(124, 111, 255, .08);
+      border-color: rgba(124, 111, 255, .25);
+      color: #A89BFF
+    }
+
+    .tag-seo {
+      background: rgba(255, 202, 40, .08);
+      border-color: rgba(255, 202, 40, .25);
+      color: #FFD740
+    }
+
+    .tag-sup {
+      background: rgba(0, 229, 160, .08);
+      border-color: rgba(0, 229, 160, .25);
+      color: #00E5A0
+    }
+
+    .tag-up {
+      background: rgba(124, 111, 255, .08);
+      border-color: rgba(124, 111, 255, .25);
+      color: #B3AAFF
+    }
+
+    .tag-dev {
+      background: rgba(255, 202, 40, .08);
+      border-color: rgba(255, 202, 40, .25);
+      color: #FFE082
+    }
+
+    .tag-icon {
+      font-size: 14px
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0 20px;
+      opacity: 0;
+      animation: rise .9s cubic-bezier(.22, 1, .36, 1) 1.1s forwards
+    }
+
+    .footer-note {
+      font-size: 12.5px;
+      color: var(--muted2);
+      line-height: 1.8;
+      max-width: 900px;
+      margin: 0 auto
+    }
+
+    .footer-note span {
+      display: inline-block;
+      margin: 0 6px;
+      opacity: .4
+    }
+
+    .footer-brand {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      color: rgba(124, 111, 255, .5);
+      margin-top: 20px;
+      text-transform: uppercase
+    }
+
+    @media(max-width:520px) {
+      .page {
+        padding: 0 18px 60px
+      }
+
+      .hero {
+        padding-top: 72px
+      }
+
+      .pricing-cols {
+        grid-template-columns: 1fr;
+        gap: 16px
+      }
+
+      .card-body {
+        padding: 24px 22px
+      }
+
+      .add-section {
+        padding: 24px 22px
+      }
+    }
+
+
+
+
+    /* ── JOURNEY / CTA / FAQ EXTRAS ─────────────────── */
+    .journey {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: -24px auto 46px;
+      opacity: 0;
+      animation: rise .9s cubic-bezier(.22, 1, .36, 1) .62s forwards;
+    }
+
+    .journey-step {
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(240,240,255,.62);
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: rgba(255,255,255,.025);
+    }
+
+    .journey-line {
+      width: 44px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.18), transparent);
+    }
+
+    .popular {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      background: rgba(255,92,110,.18);
+      border: 1px solid rgba(255,92,110,.36);
+      color: #FFB3BC;
+      box-shadow: 0 0 22px rgba(255,92,110,.12);
+    }
+
+    .year-cost {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.06);
+      background: rgba(255,255,255,.025);
+      font-size: 11.5px;
+      color: rgba(240,240,255,.62);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .year-cost strong {
+      color: rgba(240,240,255,.82);
+      font-weight: 600;
+    }
+
+    .card.active {
+      transform: scale(1.025) translateY(-4px);
+      border-color: var(--border-bright);
+      box-shadow: 0 26px 70px rgba(124,111,255,.11), 0 0 0 1px rgba(255,255,255,.08);
+    }
+
+    .faq-section {
+      margin: 24px 0 10px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      padding: 28px 30px;
+      opacity: 0;
+      animation: rise .9s cubic-bezier(.22, 1, .36, 1) 1s forwards;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .faq-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(124,111,255,.45), rgba(0,229,160,.25), transparent);
+    }
+
+    .faq-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .faq-header-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 10px var(--purple);
+    }
+
+    .faq-header h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(168,155,255,.9);
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 16px;
+      background: rgba(255,255,255,.025);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: left;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .faq-question span {
+      color: rgba(240,240,255,.55);
+      transition: transform .2s;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 16px 14px;
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.7;
+    }
+
+    .faq-item.active .faq-answer { display: block; }
+    .faq-item.active .faq-question span { transform: rotate(45deg); }
+
+    @media(max-width:620px) {
+      .journey { gap: 8px; margin-top: -14px; }
+      .journey-line { display: none; }
+      .popular { position: static; width: fit-content; margin: 0 0 14px; }
+    }
+
+    /* ── MODEL DETAILS MODAL ───────────────────────── */
+    .details-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-bright);
+      background: rgba(255,255,255,0.045);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, background .2s, box-shadow .2s;
+    }
+
+    .details-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .card-purple .details-btn:hover { border-color: rgba(124,111,255,.45); box-shadow: 0 0 22px rgba(124,111,255,.12); }
+    .card-red .details-btn:hover { border-color: rgba(255,92,110,.45); box-shadow: 0 0 22px rgba(255,92,110,.12); }
+    .card-teal .details-btn:hover { border-color: rgba(0,229,160,.45); box-shadow: 0 0 22px rgba(0,229,160,.12); }
+    .card-gold .details-btn:hover { border-color: rgba(255,202,40,.45); box-shadow: 0 0 22px rgba(255,202,40,.12); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+      background: rgba(2,4,10,.72);
+      backdrop-filter: blur(14px);
+    }
+
+    .modal-backdrop.active { display: flex; }
+
+    .modal-card {
+      width: min(920px, 100%);
+      max-height: 86vh;
+      overflow: auto;
+      border: 1px solid var(--border-bright);
+      border-radius: 24px;
+      background: rgba(10,13,26,.92);
+      box-shadow: 0 40px 100px rgba(0,0,0,.45);
+      position: relative;
+      animation: modalIn .24s ease forwards;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(18px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-stripe { height: 2px; width: 100%; }
+    .modal-stripe.purple { background: linear-gradient(90deg, transparent, #7C6FFF, #A89BFF, transparent); }
+    .modal-stripe.red { background: linear-gradient(90deg, transparent, #FF5C6E, #FF8F9B, transparent); }
+    .modal-stripe.teal { background: linear-gradient(90deg, transparent, #00E5A0, #6EFFD0, transparent); }
+    .modal-stripe.gold { background: linear-gradient(90deg, transparent, #FFCA28, #FFE082, transparent); }
+
+    .modal-body { padding: 30px; }
+
+    .modal-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .modal-kicker {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 6px;
+    }
+
+    .modal-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1;
+      letter-spacing: -.03em;
+      margin-bottom: 8px;
+    }
+
+    .modal-title.purple { color: #D4CFFF; }
+    .modal-title.red { color: #FFB3BC; }
+    .modal-title.teal { color: #80FFD0; }
+    .modal-title.gold { color: #FFE082; }
+
+    .modal-sub {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 620px;
+    }
+
+    .modal-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-bright);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 20px;
+      line-height: 1;
+      transition: transform .2s, background .2s;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover { transform: rotate(90deg); background: rgba(255,255,255,.08); }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .detail-box {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255,255,255,.03);
+      padding: 18px;
+    }
+
+    .detail-box.full { grid-column: 1 / -1; }
+
+    .detail-box h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(240,240,255,.72);
+      margin-bottom: 12px;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+    }
+
+    .detail-list li {
+      color: var(--muted);
+      font-size: 13px;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .detail-list li::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      opacity: .7;
+      flex-shrink: 0;
+    }
+
+    .modal-prices {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .modal-price-card {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,.025);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .modal-price-card strong {
+      display: block;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: rgba(240,240,255,.72);
+      margin-bottom: 8px;
+    }
+
+    .modal-price-card p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    @media(max-width:720px) {
+      .modal-grid, .modal-prices { grid-template-columns: 1fr; }
+      .modal-body { padding: 24px; }
+      .modal-backdrop { padding: 16px; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <div class="page">
+
+    <section class="hero">
+      <div class="hero-badge">E-Commerce Platform</div>
+      <h1 class="hero-title">DIGITAL<br>NEST</h1>
+
+      <p class="hero-sub">
+        Launch fast. Sell smarter. Scale bigger.
+      </p>
+
+      <div class="hero-pills">
+        <div class="pill pill-purple"><span class="pill-dot"></span>4 Models</div>
+        <div class="pill pill-red"><span class="pill-dot"></span>Clear Scope</div>
+        <div class="pill pill-teal"><span class="pill-dot"></span>Full Handover</div>
+        <div class="pill pill-gold"><span class="pill-dot"></span>6 Mo Min Contract</div>
+      </div>
+    </section>
+
+    <div class="section-label">
+      <h2>Business Models</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="journey" aria-label="Digital Nest growth journey">
+      <div class="journey-step">Launch</div>
+      <div class="journey-line"></div>
+      <div class="journey-step">Operate</div>
+      <div class="journey-line"></div>
+      <div class="journey-step">Grow</div>
+      <div class="journey-line"></div>
+      <div class="journey-step">Elite</div>
+    </div>
+
+
+    <div class="cards">
+
+      <!-- LAUNCH -->
+
+      <div class="card card-purple" data-model-card="launch">
+        <div class="card-stripe"></div>
+
+        <div class="card-body">
+
+          <div class="card-num">MODEL 01</div>
+
+          <div class="card-title">
+            Launch
+          </div>
+
+          <div class="card-sub">
+            Start receiving your first online orders
+          </div>
+
+          <div class="card-badge">
+            Small brands, startups & Instagram stores
+          </div>
+
+          <ul class="features">
+
+            <li><span class="feat-dot"></span>Professionally designed storefront</li>
+
+            <li><span class="feat-dot"></span>Checkout & order system</li>
+
+            <li><span class="feat-dot"></span>Basic store dashboard</li>
+
+            <li><span class="feat-dot"></span>Product categories</li>
+
+            <li><span class="feat-dot"></span>Product & price management</li>
+
+            <li><span class="feat-dot"></span>Cash on Delivery</li>
+
+            <li><span class="feat-dot"></span>Responsive design</li>
+
+          </ul>
+
+
+          <div class="pricing-block">
+
+            <div class="pricing-label">
+              Pricing (EGP)
+            </div>
+
+            <div class="pricing-cols">
+
+              <div class="pricing-col">
+
+                <div class="pricing-col-label">
+                  You Run It
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Setup</span>
+                  <span class="price-val">1,500</span>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Monthly</span>
+                  <span class="price-monthly">500</span>
+                </div>
+
+              </div>
+
+
+              <div class="pricing-col">
+
+                <div class="pricing-col-label">
+                  We Run It
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Setup</span>
+                  <span class="price-val">2,500</span>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Monthly</span>
+                  <span class="price-monthly">900</span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="scope-note">
+              <strong>Includes:</strong>
+              Platform access, updates and basic support.
+            </div>
+
+            <div class="year-cost"><span>6 months from</span><strong>4,500 EGP</strong></div>
+
+            <button class="details-btn" type="button" data-model="launch">View Details & Start →</button>
+
+          </div>
+
+        </div>
+      </div>
+
+
+      <!-- OPERATE -->
+
+      <div class="card card-red" data-model-card="operate">
+
+        <div class="card-stripe"></div>
+        <div class="popular">Most Popular</div>
+
+        <div class="card-body">
+
+          <div class="card-num">
+            MODEL 02
+          </div>
+
+          <div class="card-title">
+            Operate
+          </div>
+
+          <div class="card-sub">
+            Accept payments and manage orders professionally
+          </div>
+
+          <div class="card-badge">
+            Growing brands & active sellers
+          </div>
+
+
+          <ul class="features">
+
+            <li><span class="feat-dot"></span>Everything in Launch</li>
+
+            <li><span class="feat-dot"></span>InstaPay & Vodafone Cash flow</li>
+
+            <li><span class="feat-dot"></span>Payment Verification System</li>
+
+            <li><span class="feat-dot"></span>Transfer proof upload</li>
+
+            <li><span class="feat-dot"></span>Payment review dashboard</li>
+
+            <li><span class="feat-dot"></span>WhatsApp integration</li>
+
+            <li><span class="feat-dot"></span>Store management dashboard</li>
+
+            <li><span class="feat-dot"></span>Basic SEO structure</li>
+
+            <li><span class="feat-dot"></span>Technical support & maintenance</li>
+
+          </ul>
+
+
+          <div class="pricing-block">
+
+            <div class="pricing-label">
+              Pricing (EGP)
+            </div>
+
+            <div class="pricing-cols">
+
+              <div class="pricing-col">
+
+                <div class="pricing-col-label">
+                  You Run It
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Setup</span>
+                  <span class="price-val">3,000</span>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Monthly</span>
+                  <span class="price-monthly">700</span>
+                </div>
+
+              </div>
+
+
+              <div class="pricing-col">
+
+                <div class="pricing-col-label">
+                  We Run It
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Setup</span>
+                  <span class="price-val">4,500</span>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Monthly</span>
+                  <span class="price-monthly">1,200</span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="scope-note">
+              <strong>Includes:</strong>
+              Payment system support, maintenance and monthly updates.
+            </div>
+
+            <div class="year-cost"><span>6 months from</span><strong>7,200 EGP</strong></div>
+
+            <button class="details-btn" type="button" data-model="operate">View Details & Start →</button>
+
+          </div>
+
+        </div>
+      </div>
+
+
+
+      <!-- GROW -->
+
+      <div class="card card-teal" data-model-card="grow">
+
+        <div class="card-stripe"></div>
+
+        <div class="card-body">
+
+          <div class="card-num">
+            MODEL 03
+          </div>
+
+          <div class="card-title">
+            Grow
+          </div>
+
+          <div class="card-sub">
+            Turn visitors into customers
+          </div>
+
+          <div class="card-badge">
+            Brands with regular monthly orders
+          </div>
+
+
+          <ul class="features">
+
+            <li><span class="feat-dot"></span>Everything in Operate</li>
+
+            <li><span class="feat-dot"></span>Coupon system</li>
+
+            <li><span class="feat-dot"></span>Analytics & sales reports</li>
+
+            <li><span class="feat-dot"></span>Product performance tracking</li>
+
+            <li><span class="feat-dot"></span>SEO product optimization</li>
+
+            <li><span class="feat-dot"></span>Up to 2 UI updates / month</li>
+
+            <li><span class="feat-dot"></span>Up to 20 product edits / month</li>
+
+            <li><span class="feat-dot"></span>Monthly performance report</li>
+
+            <li><span class="feat-dot"></span>One monthly strategy call</li>
+
+          </ul>
+
+          <div class="pricing-block">
+
+            <div class="pricing-label">
+              Pricing (EGP)
+            </div>
+
+            <div class="pricing-cols">
+
+              <div class="pricing-col">
+
+                <div class="pricing-col-label">
+                  You Run It
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Setup</span>
+                  <span class="price-val">5,000</span>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Monthly</span>
+                  <span class="price-monthly">1,000</span>
+                </div>
+
+              </div>
+
+
+              <div class="pricing-col">
+
+                <div class="pricing-col-label">
+                  We Run It
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Setup</span>
+                  <span class="price-val">6,500</span>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Monthly</span>
+                  <span class="price-monthly">2,000</span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="scope-note">
+              <strong>Includes:</strong>
+              Reports, analytics and monthly improvements.
+            </div>
+
+            <div class="year-cost"><span>6 months from</span><strong>11,000 EGP</strong></div>
+
+            <button class="details-btn" type="button" data-model="grow">View Details & Start →</button>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ELITE -->
+
+      <div class="card card-gold" data-model-card="elite">
+
+        <div class="card-stripe"></div>
+
+        <div class="card-body">
+
+          <div class="card-num">
+            MODEL 04
+          </div>
+
+          <div class="card-title">
+            Elite
+          </div>
+
+          <div class="card-sub">
+            A dedicated ecommerce growth partner
+          </div>
+
+          <div class="card-badge">
+            High-volume and serious brands
+          </div>
+
+          <ul class="features">
+
+            <li><span class="feat-dot"></span>Everything in Grow</li>
+
+            <li><span class="feat-dot"></span>Custom dashboard modules</li>
+
+            <li><span class="feat-dot"></span>Advanced integrations</li>
+
+            <li><span class="feat-dot"></span>Up to 15 development hours / month</li>
+
+            <li><span class="feat-dot"></span>Bi-weekly strategy calls</li>
+
+            <li><span class="feat-dot"></span>Priority support</li>
+
+            <li><span class="feat-dot"></span>Monthly roadmap planning</li>
+
+            <li><span class="feat-dot"></span>Dedicated growth consulting</li>
+
+          </ul>
+
+          <div class="pricing-block">
+
+            <div class="pricing-label">
+              Pricing (EGP)
+            </div>
+
+            <div class="pricing-cols">
+
+              <div class="pricing-col">
+
+                <div class="pricing-col-label">
+                  Platform
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Setup</span>
+                  <span class="price-val">8,000+</span>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Monthly</span>
+                  <span class="price-monthly">2,500+</span>
+                </div>
+
+              </div>
+
+
+              <div class="pricing-col">
+
+                <div class="pricing-col-label">
+                  Partner
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Setup</span>
+                  <span class="price-val">10,000+</span>
+                </div>
+
+                <div class="price-row">
+                  <span class="price-key">Monthly</span>
+                  <span class="price-monthly">4,000+</span>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="scope-note">
+              <strong>Includes:</strong>
+              Priority support, custom solutions and dedicated partnership.
+            </div>
+
+            <div class="year-cost"><span>6 months from</span><strong>23,000 EGP</strong></div>
+
+            <button class="details-btn" type="button" data-model="elite">View Details & Start →</button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+
+    <div class="faq-section">
+      <div class="faq-header">
+        <div class="faq-header-dot"></div>
+        <h3>Frequently Asked Questions</h3>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item active">
+          <button class="faq-question" type="button">Why not just use Shopify? <span>+</span></button>
+          <div class="faq-answer">Shopify is a strong option, but Digital Nest is built around Egyptian selling habits: Cash on Delivery, InstaPay, Vodafone Cash, payment proof review, Arabic-friendly operations, and no percentage cut from your orders. You also get a setup made for your store instead of starting from a blank global platform.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">Do I pay setup and monthly subscription? <span>+</span></button>
+          <div class="faq-answer">Yes. Setup covers building, customizing, and launching the store. The monthly subscription keeps the platform active and covers updates, maintenance, support, and the monthly scope included in your package.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">Do I own my store and data? <span>+</span></button>
+          <div class="faq-answer">Yes. Your store, products, customer data, and code belong to you after the full setup payment is completed. A full handover is available if you cancel.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">Can I upgrade later? <span>+</span></button>
+          <div class="faq-answer">Yes. You can start with Launch, then move to Operate when you need InstaPay, Vodafone Cash, and payment verification. You can move to Grow when you want reports, coupons, and monthly improvements.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">What happens after the 6-month contract? <span>+</span></button>
+          <div class="faq-answer">After the minimum period, you can renew, upgrade, downgrade, or request a handover. Any cancellation should be communicated before the next billing cycle.</div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" type="button">Are custom requests included? <span>+</span></button>
+          <div class="faq-answer">Small changes are included based on the package scope. Bigger features, extra product uploads, advanced integrations, or out-of-scope changes are priced separately before implementation.</div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-note">
+
+        Minimum contract: 6 months
+
+        <span>•</span>
+
+        Hosting & domain can be handled by the client
+
+        <span>•</span>
+
+        You own your store, products, customer data and code
+
+      </div>
+
+      <div class="footer-brand">
+        Digital Nest
+      </div>
+
+    </footer>
+
+  </div>
+
+  <!-- MODEL DETAILS MODAL -->
+  <div class="modal-backdrop" id="modelModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-stripe" id="modalStripe"></div>
+      <div class="modal-body">
+        <div class="modal-top">
+          <div>
+            <div class="modal-kicker" id="modalKicker">Model Details</div>
+            <h3 class="modal-title" id="modalTitle"></h3>
+            <p class="modal-sub" id="modalSub"></p>
+          </div>
+          <button class="modal-close" type="button" id="modalClose" aria-label="Close details">×</button>
+        </div>
+
+        <div class="modal-grid">
+          <div class="detail-box">
+            <h4>Best For</h4>
+            <ul class="detail-list" id="modalBestFor"></ul>
+          </div>
+
+          <div class="detail-box">
+            <h4>Upgrade Trigger</h4>
+            <ul class="detail-list" id="modalUpgrade"></ul>
+          </div>
+
+          <div class="detail-box full">
+            <h4>What You Get</h4>
+            <ul class="detail-list" id="modalIncludes"></ul>
+          </div>
+
+          <div class="detail-box">
+            <h4>Support & Scope</h4>
+            <ul class="detail-list" id="modalScope"></ul>
+          </div>
+
+          <div class="detail-box">
+            <h4>Not Included</h4>
+            <ul class="detail-list" id="modalNotIncluded"></ul>
+          </div>
+
+          <div class="detail-box full">
+            <h4>Pricing</h4>
+            <div class="modal-prices" id="modalPrices"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modelDetails = {
+      launch: {
+        color: 'purple',
+        kicker: 'MODEL 01',
+        title: 'Launch',
+        sub: 'Start receiving your first online orders with a clean store, checkout, and basic dashboard.',
+        bestFor: [
+          'Small brands launching their first online store',
+          'Instagram sellers who want a simple ordering system',
+          'Stores starting with Cash on Delivery only'
+        ],
+        upgrade: [
+          'Upgrade to Operate when customers start asking for InstaPay or Vodafone Cash',
+          'Upgrade when you need payment proof review and better order handling'
+        ],
+        includes: [
+          'Professionally designed storefront',
+          'Checkout and order system',
+          'Basic store dashboard for products, prices, and orders',
+          'Product categories and responsive design',
+          'Cash on Delivery flow',
+          'Basic onboarding/training so the client can use the dashboard'
+        ],
+        scope: [
+          'Platform access included during the subscription period',
+          'Basic support for technical issues',
+          'Best for simple stores with limited products and simple operations'
+        ],
+        notIncluded: [
+          'InstaPay / Vodafone Cash verification system',
+          'Advanced analytics or sales reports',
+          'Monthly strategy calls or conversion optimization'
+        ],
+        prices: [
+          { name: 'You Run It', setup: '1,500 EGP', monthly: '500 EGP / month' },
+          { name: 'We Run It', setup: '2,500 EGP', monthly: '900 EGP / month' }
+        ]
+      },
+      operate: {
+        color: 'red',
+        kicker: 'MODEL 02',
+        title: 'Operate',
+        sub: 'Accept digital transfers and manage orders professionally with a proper payment verification flow.',
+        bestFor: [
+          'Growing Instagram sellers',
+          'Brands receiving regular customer messages about payment',
+          'Stores that need InstaPay and Vodafone Cash handling'
+        ],
+        upgrade: [
+          'Upgrade to Grow when you want reports, coupons, SEO product work, and monthly improvement',
+          'Upgrade when orders are regular and you want to improve conversion'
+        ],
+        includes: [
+          'Everything in Launch',
+          'InstaPay and Vodafone Cash flow',
+          'Payment Verification System with transfer proof upload',
+          'Payment review dashboard and store management dashboard',
+          'WhatsApp integration',
+          'Basic SEO structure, maintenance, and support'
+        ],
+        scope: [
+          'Monthly support for payment system and store maintenance',
+          'Monthly updates within agreed scope',
+          'Good fit for stores that need operations support but not growth consulting yet'
+        ],
+        notIncluded: [
+          'Advanced analytics dashboard',
+          'Coupon campaigns and monthly strategy call',
+          'Custom dashboard modules or advanced integrations'
+        ],
+        prices: [
+          { name: 'You Run It', setup: '3,000 EGP', monthly: '700 EGP / month' },
+          { name: 'We Run It', setup: '4,500 EGP', monthly: '1,200 EGP / month' }
+        ]
+      },
+      grow: {
+        color: 'teal',
+        kicker: 'MODEL 03',
+        title: 'Grow',
+        sub: 'Improve the store monthly with reporting, analytics, coupons, SEO, and limited UI/product updates.',
+        bestFor: [
+          'Brands with regular monthly orders',
+          'Stores that want to understand performance',
+          'Businesses ready to improve conversion and repeat sales'
+        ],
+        upgrade: [
+          'Upgrade to Elite when you need custom development hours every month',
+          'Upgrade when you need advanced integrations, roadmap planning, and priority support'
+        ],
+        includes: [
+          'Everything in Operate',
+          'Coupon system',
+          'Analytics and sales reports',
+          'Product performance tracking',
+          'SEO product optimization',
+          'Up to 2 UI updates per month',
+          'Up to 20 product edits per month',
+          'Monthly performance report and one monthly strategy call'
+        ],
+        scope: [
+          'Clear monthly improvement scope to avoid unlimited edits',
+          'One monthly strategy call included',
+          'Reports and optimization suggestions delivered monthly'
+        ],
+        notIncluded: [
+          'Large redesigns or full custom modules',
+          'More than 2 UI updates/month unless quoted separately',
+          'More than 20 product edits/month unless quoted separately'
+        ],
+        prices: [
+          { name: 'You Run It', setup: '5,000 EGP', monthly: '1,000 EGP / month' },
+          { name: 'We Run It', setup: '6,500 EGP', monthly: '2,000 EGP / month' }
+        ]
+      },
+      elite: {
+        color: 'gold',
+        kicker: 'MODEL 04',
+        title: 'Elite',
+        sub: 'A dedicated ecommerce partnership for serious brands with custom operational and growth needs.',
+        bestFor: [
+          'High-volume brands',
+          'Businesses with custom workflows',
+          'Stores that need ongoing development and strategy'
+        ],
+        upgrade: [
+          'Best when Grow is no longer enough for the brand’s operational needs',
+          'Recommended when custom modules and monthly development hours are required'
+        ],
+        includes: [
+          'Everything in Grow',
+          'Custom dashboard modules',
+          'Advanced integrations',
+          'Up to 15 development hours/month',
+          'Bi-weekly strategy calls',
+          'Priority support',
+          'Monthly roadmap planning and dedicated growth consulting'
+        ],
+        scope: [
+          'Development hours are capped monthly to control scope',
+          'Priority support for serious operational issues',
+          'Roadmap and deliverables agreed monthly'
+        ],
+        notIncluded: [
+          'Unlimited development hours',
+          'Large new systems without separate quotation',
+          'Paid advertising management unless added separately'
+        ],
+        prices: [
+          { name: 'Platform', setup: '8,000+ EGP', monthly: '2,500+ EGP / month' },
+          { name: 'Partner', setup: '10,000+ EGP', monthly: '4,000+ EGP / month' }
+        ]
+      }
+    };
+
+    const modal = document.getElementById('modelModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalStripe = document.getElementById('modalStripe');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalKicker = document.getElementById('modalKicker');
+    const modalSub = document.getElementById('modalSub');
+
+    function renderList(id, items) {
+      const el = document.getElementById(id);
+      el.innerHTML = items.map(item => `<li>${item}</li>`).join('');
+    }
+
+    function setActiveCard(key) {
+      document.querySelectorAll('[data-model-card]').forEach(card => {
+        card.classList.toggle('active', card.dataset.modelCard === key);
+      });
+    }
+
+    function openModal(key) {
+      const data = modelDetails[key];
+      if (!data) return;
+
+      setActiveCard(key);
+      modalStripe.className = `modal-stripe ${data.color}`;
+      modalTitle.className = `modal-title ${data.color}`;
+      modalTitle.textContent = data.title;
+      modalKicker.textContent = data.kicker;
+      modalSub.textContent = data.sub;
+
+      renderList('modalBestFor', data.bestFor);
+      renderList('modalUpgrade', data.upgrade);
+      renderList('modalIncludes', data.includes);
+      renderList('modalScope', data.scope);
+      renderList('modalNotIncluded', data.notIncluded);
+
+      document.getElementById('modalPrices').innerHTML = data.prices.map(price => `
+        <div class="modal-price-card">
+          <strong>${price.name}</strong>
+          <p>Setup: ${price.setup}</p>
+          <p>Monthly: ${price.monthly}</p>
+        </div>
+      `).join('');
+
+      modal.classList.add('active');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('active');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      document.querySelectorAll('[data-model-card]').forEach(card => card.classList.remove('active'));
+    }
+
+    document.querySelectorAll('[data-model]').forEach(btn => {
+      btn.addEventListener('click', () => openModal(btn.dataset.model));
+    });
+
+    document.querySelectorAll('[data-model-card]').forEach(card => {
+      card.addEventListener('click', (event) => {
+        if (event.target.closest('button')) return;
+        openModal(card.dataset.modelCard);
+      });
+    });
+
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        item.classList.toggle('active');
+      });
+    });
+
+    modalClose.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && modal.classList.contains('active')) closeModal();
+    });
+  </script>
+</body>
+</html>
